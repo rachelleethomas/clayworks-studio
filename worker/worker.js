@@ -5,7 +5,7 @@
 //   KV namespace:  USAGE
 //   Secrets:       ANTHROPIC_API_KEY, SESSION_SECRET, USERS
 //                  RESEND_API_KEY, FEEDBACK_TO  (optional: email each idea via Resend's free plan)
-//   Variables:     ALLOWED_ORIGIN  (e.g. https://rachelleethomas.github.io)
+//   Variables:     ALLOWED_ORIGIN  (comma list, e.g. https://rachelleethomas.github.io,capacitor://localhost)
 //                  ADMIN_USERS     (comma list allowed to read the ideas inbox; default "rachel")
 //
 // USERS is JSON: {"rachel":{"hash":"<pbkdf2 hex>","salt":"<hex>","cap":null},

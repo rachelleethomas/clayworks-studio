@@ -7,3 +7,4 @@ node_modules/
 catalog/.ceramicshop-prices.json
 catalog/.bailey-prices.json
 catalog/.material-prices-cache.json
+native/www/

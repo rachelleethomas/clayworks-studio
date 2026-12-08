@@ -235,4 +235,4 @@ function cwOffline(on) {
 }
 addEventListener("offline", () => cwOffline(true));
 addEventListener("online", async () => { cwOffline(false); if (!CW.token) return; try { CW.me = await cwApi("/me"); cwRenderUser(); await cwPullStudio(); cwQueueSync(); } catch {} });
-if ("serviceWorker" in navigator && !/^http:\/\/(localhost|127\.0\.0\.1)/.test(location.href)) navigator.serviceWorker.register("sw.js").catch(() => {});
+if (!CW_NATIVE && "serviceWorker" in navigator && !/^http:\/\/(localhost|127\.0\.0\.1)/.test(location.href)) navigator.serviceWorker.register("sw.js").catch(() => {});
