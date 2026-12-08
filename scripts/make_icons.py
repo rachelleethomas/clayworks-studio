@@ -3,6 +3,7 @@
 The mark is the app's purple clay blob (.brand .mark: rounder on top, flatter below) on the cream background.
 Writes web/icons/: icon-180.png (Apple touch icon), icon-192.png, icon-512.png, icon-maskable-512.png (Android safe zone)
 and launch-<w>x<h>.png for common iPhones. web/build.py copies them next to index.html.
+Also the iOS app's (native/) 1024px App Store icon (RGB, no alpha, as Apple requires) and its 2732px launch splash.
 Usage: python3 scripts/make_icons.py
 """
 import math, os
@@ -42,3 +43,12 @@ for w, h, *_ in LAUNCH:
     im.paste(m, ((w - m.width) // 2, int(h * 0.42 - m.height / 2)))
     im.save(os.path.join(OUT, f"launch-{w}x{h}.png"), optimize=True)
 print("wrote", len(os.listdir(OUT)), "files to web/icons/")
+
+XC = os.path.join(R, "native", "ios", "App", "App", "Assets.xcassets")
+if os.path.isdir(XC):
+    icon(1024).save(os.path.join(XC, "AppIcon.appiconset", "AppIcon-512@2x.png"))
+    im = Image.new("RGB", (2732, 2732), CREAM); m = icon(520, mark=0.56)
+    im.paste(m, ((2732 - m.width) // 2, (2732 - m.height) // 2))
+    for f in ("splash-2732x2732.png", "splash-2732x2732-1.png", "splash-2732x2732-2.png"):
+        im.save(os.path.join(XC, "Splash.imageset", f), optimize=True)
+    print("wrote the iOS app icon and launch splash to native/ios/App/App/Assets.xcassets/")

@@ -1,0 +1,20 @@
+{
+  "appId": "com.nolafilmplug.clayworks",
+  "appName": "Clayworks",
+  "webDir": "www",
+  "backgroundColor": "#FCF9F5",
+  "ios": {
+    "contentInset": "never",
+    "scheme": "Clayworks",
+    "limitsNavigationsToAppBoundDomains": false,
+    "preferredContentMode": "mobile"
+  },
+  "plugins": {
+    "SplashScreen": {
+      "launchShowDuration": 600,
+      "launchAutoHide": true,
+      "backgroundColor": "#FCF9F5",
+      "showSpinner": false
+    }
+  }
+}

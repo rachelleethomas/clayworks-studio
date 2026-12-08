@@ -1,0 +1,26 @@
+{
+  "name": "clayworks-native",
+  "private": true,
+  "description": "iOS app shell for Clayworks Studio (Capacitor). The web app itself is built into www/ by web/build.py --native.",
+  "scripts": {
+    "build": "python3 ../web/build.py https://clayworks-api.rachelleecampbell.workers.dev --native",
+    "sync": "npm run build && npx cap sync ios",
+    "open": "npx cap open ios",
+    "assets": "npx capacitor-assets generate --ios"
+  },
+  "dependencies": {
+    "@capacitor/browser": "^9.0.2",
+    "@capacitor/core": "^9.1.1",
+    "@capacitor/ios": "^9.1.1",
+    "@capacitor/share": "^9.0.2",
+    "@capacitor/splash-screen": "^9.0.2",
+    "@capacitor/status-bar": "^9.0.2"
+  },
+  "devDependencies": {
+    "@capacitor/assets": "^4.0.0",
+    "@capacitor/cli": "^9.1.1",
+    "@fontsource-variable/fraunces": "^5.3.1",
+    "@fontsource-variable/inter-tight": "^5.3.1",
+    "@fontsource-variable/jetbrains-mono": "^5.3.1"
+  }
+}

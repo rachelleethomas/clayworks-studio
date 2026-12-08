@@ -3,7 +3,7 @@ main = "worker.js"
 compatibility_date = "2026-09-01"
 
 [vars]
-ALLOWED_ORIGIN = "https://rachelleethomas.github.io"
+ALLOWED_ORIGIN = "https://rachelleethomas.github.io,capacitor://localhost"   # the GitHub Pages site, then the iOS app (native/)
 ADMIN_USERS = "rachel"   # who can read the ideas inbox
 
 # Create with: npx wrangler kv namespace create clayworks-usage  → paste the id here
